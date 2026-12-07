@@ -22,7 +22,7 @@ Format orientiert an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 - **Tätigkeitsberichte der Datenschutzaufsicht** — die Tätigkeitsberichte der Datenschutzaufsichtsbehörden von Bund und Ländern seit 2018 (ohne Thüringen). Sie ergänzen die EDSA- und DSK-Papiere um die Aufsichtspraxis aus konkreten Fällen.
 
 **Geändert**
-- **Einheitliche Parameternamen** — `legal_search` nimmt `limit` statt `top_k`, `legal_get_materials` `citation` statt `norm`, `legal_list_laws` `query` statt `search`. Die alten Namen werden nicht mehr angenommen. MCP-Clients lesen die Parameter aus dem Tool-Schema und sind nicht betroffen; anpassen muss nur, wer die Tools aus eigenen Skripten mit festen Parameternamen aufruft.
+- **Einheitliche Parameternamen** — `legal_search` nimmt `limit` statt `top_k`, `legal_get_materials` `citation` statt `norm`, `legal_list_laws` `query` statt `search`. Die alten Namen werden nicht mehr angenommen. Wer die Tools aus eigenen Skripten mit festen Parameternamen aufruft, muss diese anpassen. Einige Plattformen speichern die Tool-Liste eines Connectors beim Einrichten und laden sie nicht von selbst neu, darunter ChatGPT und manche Agenten-Plattformen; dort schlagen Suche (`top_k`) und Materialienabruf (`norm`) seitdem fehl. Abhilfe: die Tool-Liste einmal aktualisieren — in ChatGPT in den Einstellungen beim PRIMAMCP-Connector „Refresh“ wählen (in Workspaces durch einen Admin, der den Connector danach ggf. neu veröffentlicht), auf anderen Plattformen den Connector neu verbinden. In Claude genügt ein neuer Chat.
 
 **Konto & Website**
 - **Kontingent-Benachrichtigung** — eine E-Mail, bevor das Kontingent aufgebraucht ist, und eine, wenn es aufgebraucht ist.
